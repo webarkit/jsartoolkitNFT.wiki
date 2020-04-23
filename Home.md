@@ -13,6 +13,10 @@ You need to build if you make changes to the source code in artoolkit.api.js, AR
   - or, set the `ARTOOLKIT5_ROOT` environment variable to point to your **ARToolKit5** clone
   - or, change the `tools/makem.js` file to point to your ARToolKit5 clone (line 20)
 
+**NOTE:**
+
+When writing JavaScript and making changes be aware that the emscripten uglifier does not support the ES6 syntax.
+
 ### Build the project
 
 #### Recommended: Build using Docker
