@@ -24,9 +24,9 @@ When writing JavaScript and making changes be aware that the emscripten uglifier
 1. Install Docker (if you havn't already): [get Docker](https://www.docker.com/)
 2. Clone **ARToolKit5** repository on your machine: `git submodule update --init`
 3. `npm install`
-4. From inside **jsartoolkitNFT** directory run `docker run -dit --name emscripten -v $(pwd):/src trzeci/emscripten-slim:latest bash` to download and start the container, in preparation for the build
-5. `docker exec emscripten npm run build-local` to build JS version of **ARToolKit5**
-6. `docker exec emscripten npm run build-local-no-libar` to build JS version of artoolkit5 without rebuilding libar.bc
+4. From inside **jsartoolkitNFT** directory run `docker run -dit --name emscripten -v $(pwd):/src emscripten/emsdk:2.0.31 bash` to download and start the container, in preparation for the build
+5. `docker exec emscripten npm run build` to build JS version of **ARToolKit5**
+6. `docker exec emscripten npm run build-no-libar` to build JS version of artoolkit5 without rebuilding libar.bc
 7. `docker stop emscripten` to stop the container after the build, if needed
 8. `docker rm emscripten` to remove the container
 9. `docker rmi trzeci/emscripten-slim:latest` to remove the Docker image, if you don't need it anymore
