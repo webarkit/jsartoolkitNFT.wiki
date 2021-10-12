@@ -24,7 +24,7 @@ When writing JavaScript and making changes be aware that the emscripten uglifier
 1. Install Docker (if you havn't already): [get Docker](https://www.docker.com/)
 2. Clone **ARToolKit5** repository on your machine: `git submodule update --init`
 3. `npm install`
-4. From inside **jsartoolkitNFT** directory run `docker run -dit --name emscripten -v $(pwd):/src emscripten/emsdk:2.0.31 bash` to download and start the container, in preparation for the build
+4. From inside **jsartoolkitNFT** directory run `docker run -dit --name emscripten -v $(pwd):/src emscripten/emsdk:2.0.31 bash` to download and start the container, in preparation for the build. To change esmcripten version change the tag. 
 5. `docker exec emscripten npm run build` to build JS version of **ARToolKit5**
 6. `docker exec emscripten npm run build-no-libar` to build JS version of artoolkit5 without rebuilding libar.bc
 7. `docker stop emscripten` to stop the container after the build, if needed
@@ -40,7 +40,7 @@ To prevent issues with Emscripten setup and to not have to maintain several buil
 
   1. Install node.js (<https://nodejs.org/en/>)
   2. Install python2 (<https://www.python.org/downloads/>)
-  3. Install emscripten (<https://emscripten.org/docs/getting_started/downloads.html#download-and-install>) We used emscripten version **1.39.5-fastcomp** ~~1.38.44-fastcomp~~
+  3. Install emscripten (<https://emscripten.org/docs/getting_started/downloads.html#download-and-install>) We used emscripten/emsdk version **2.0.31**
 
 **JSARToolKitNFT** aim is to create a Javascript version of artoolkit5\. First, you need the **ARToolKit5** repository on your machine:
 
