@@ -31,7 +31,7 @@ When writing JavaScript and making changes be aware that the emscripten uglifier
 8. `docker rm emscripten` to remove the container
 9. `docker rmi trzeci/emscripten-slim:latest` to remove the Docker image, if you don't need it anymore
 10. The build artifacts will appear in `/build`. There's a build with debug symbols in `artoolkitNFT.debug.js` file and the optimized build with bundled JS API in `artoolkitNFT.min.js`; also, a WebAssembly build artoolkitNFT_wasm.js and artoolkitNFT_wasm.wasm
-11. (optional) if you are using the ES6 version you need also to build the distribution library in dist folder run : `npm run build-ts`
+11. (optional) if you are using the **ES6** version you need also to build the distribution library in dist folder run : `npm run build-ts`
 
 #### ⚠️ Not recommended ⚠️ : Build local with manual emscripten setup
 
@@ -60,5 +60,5 @@ To prevent issues with Emscripten setup and to not have to maintain several buil
 During development, you can run `npm run watch`, it will rebuild the library everytime you change `./js/` directory. You can also run the script with the option `npm run build-no-libar` if you have already build libar.bc and you don't want to rebuild.
 
 4. The built ASM.js files are in `/build`. There's a build with debug symbols in `artoolkitNFT.debug.js` and the optimized build with bundled JS API in `artoolkitNFT.min.js`.
-5. (optional) if you are using the ES6 version you need also to build the distribution library in dist folder run : `npm run build-ts`
+5. (optional) if you are using the **ES6** version you need also to build the distribution library in dist folder run : `npm run build-ts`
 
