@@ -41,7 +41,7 @@ To prevent issues with Emscripten setup and to not have to maintain several buil
 
   1. Install node.js (<https://nodejs.org/en/>)
   2. Install python2 (<https://www.python.org/downloads/>)
-  3. Install emscripten (<https://emscripten.org/docs/getting_started/downloads.html#download-and-install>) We used emscripten/emsdk version **2.0.32**
+  3. Install emscripten (<https://emscripten.org/docs/getting_started/downloads.html#download-and-install>) We used emscripten/emsdk version **3.1.6**
 
 **JSARToolKitNFT** aim is to create a Javascript version of WebARKitLib\. First, you need the **WebARKitLib** repository on your machine:
 
