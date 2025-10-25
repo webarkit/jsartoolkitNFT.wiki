@@ -24,13 +24,13 @@ When writing JavaScript and making changes be aware that the emscripten uglifier
 1. Install Docker (if you havn't already): [get Docker](https://www.docker.com/)
 2. Clone **WebARKitLib** repository on your machine: `git submodule update --init`
 3. `npm install`
-4. From inside **jsartoolkitNFT** directory run `docker run -dit --name emscripten -v $(pwd):/src emscripten/emsdk:3.1.69 bash` to download and start the container, in preparation for the build. To change esmcripten version change the tag. 
+4. From inside **jsartoolkitNFT** directory run `docker run -dit --name emscripten -v $(pwd):/src emscripten/emsdk:4.0.17 bash` to download and start the container, in preparation for the build. To change esmcripten version change the tag. 
 5. `docker exec emscripten npm run build` to build JS version of **WebARKitLib**
 6. `docker exec emscripten npm run build-no-libar` to build JS version of WebARKitLib without rebuilding libar.o
 7. `docker stop emscripten` to stop the container after the build, if needed
 8. `docker rm emscripten` to remove the container
-9. `docker rmi emscripten/emsdk:3.1.69` to remove the Docker image, if you don't need it anymore
-10. The build artifacts will appear in `/build`. There's a build with debug symbols in `artoolkitNFT.debug.js` file and the optimized build with bundled JS API in `artoolkitNFT.min.js`; also, a WebAssembly build artoolkitNFT_wasm.js and artoolkitNFT_wasm.wasm
+9. `docker rmi emscripten/emsdk:4.0.17` to remove the Docker image, if you don't need it anymore
+10. The build artifacts will appear in `/build`. There's a build with debug symbols in `artoolkitNFT.debug.js` file and the optimized build with bundled JS API in `artoolkitNFT.min.js`; also, a WebAssembly build `artoolkitNFT_wasm.js`
 11. (optional) if you are using the **ES6** version you need also to build the distribution library in dist folder run : `npm run build-ts`
 
 #### ⚠️ Not recommended ⚠️ : Build local with manual emscripten setup
