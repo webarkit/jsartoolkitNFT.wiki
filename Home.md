@@ -2,63 +2,89 @@
 
 ## Build instructions
 
-You need to build if you make changes to the source code in artoolkit.api.js, ARToolkitJS.cpp or any other file in the `emscripten` folder. Before building the project you need to clone the repository. Follow the instructions.
+You need to build the library if you make changes to the C++ core (`emscripten` folder) or the TypeScript API (`src` folder). Before building, you need to clone the repository and fetch the submodules.
 
 ### Clone the repository
 
-1. Clone this repository
-2. Clone **WebARKitLib** project to get the latest source files. From within **JSARToolKitNFT** directory do `git submodule update --init`. If you already cloned **WebARKitLib** to a different directory you can:
+1. Clone this repository:
+   ```bash
+   git clone https://github.com/webarkit/jsartoolkitNFT.git
+   cd jsartoolkitNFT
+   ```
+2. Initialize and update the **WebARKitLib** submodule:
+   ```bash
+   git submodule update --init
+   ```
+   If you already cloned **WebARKitLib** to a different directory, you can either:
+   - Create a symlink in the `emscripten/` directory pointing to WebARKitLib (`emscripten/WebARKitLib`) (Linux and macOS only).
+   - Set the `WEBARKITLIB_ROOT` environment variable to point to your WebARKitLib clone.
+   - Modify the `WEBARKITLIB_ROOT` path in `tools/makem.js` to point to your clone.
 
-  - create a link in the `jsartoolkitNFT/emscripten/` directory that points to **WebARKitLib** (`jsartoolkitNFT/emscripten/WebARKitLib`) (Linux and macOS only)
-  - or, set the `WEBARKITLIB_ROOT` environment variable to point to your **WebARKitLib** clone
-  - or, change the `tools/makem.js` file to point to your WebARKitLib clone (line 20)
-
-**NOTE:**
-
-When writing JavaScript and making changes be aware that the emscripten uglifier does not support the ES6 syntax.
+---
 
 ### Build the project
 
-#### Recommended: Build using Docker
+There are three ways to build the project:
 
-1. Install Docker (if you havn't already): [get Docker](https://www.docker.com/)
-2. Clone **WebARKitLib** repository on your machine: `git submodule update --init`
-3. `npm install`
-4. From inside **jsartoolkitNFT** directory run `docker run -dit --name emscripten -v $(pwd):/src emscripten/emsdk:4.0.17 bash` to download and start the container, in preparation for the build. To change esmcripten version change the tag. 
-5. `docker exec emscripten npm run build` to build JS version of **WebARKitLib**
-6. `docker exec emscripten npm run build-no-libar` to build JS version of WebARKitLib without rebuilding libar.o
-7. `docker stop emscripten` to stop the container after the build, if needed
-8. `docker rm emscripten` to remove the container
-9. `docker rmi emscripten/emsdk:4.0.17` to remove the Docker image, if you don't need it anymore
-10. The build artifacts will appear in `/build`. There's a build with debug symbols in `artoolkitNFT.debug.js` file and the optimized build with bundled JS API in `artoolkitNFT.min.js`; also, a WebAssembly build `artoolkitNFT_wasm.js`
-11. (optional) if you are using the **ES6** version you need also to build the distribution library in dist folder run : `npm run build-ts`
+#### 1. Build using Dev Containers (Recommended for VS Code users)
+If you use Visual Studio Code, you can build and develop inside a pre-configured Docker container automatically.
 
-#### ⚠️ Not recommended ⚠️ : Build local with manual emscripten setup
+1. Ensure [Docker Desktop](https://www.docker.com/) is installed and running.
+2. Install the VS Code [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) extension.
+3. Open the repository in Visual Studio Code.
+4. When prompted, click **Reopen in Container** (or open the Command Palette `Ctrl+Shift+P` / `Cmd+Shift+P` and choose `Dev Containers: Reopen in Container`).
+5. VS Code will build the Docker container and configure all dependencies (EMSDK, CMake, Ninja, Node.js).
+6. Once open, run the following in the integrated terminal:
+   ```bash
+   npm run build
+   ```
 
-To prevent issues with Emscripten setup and to not have to maintain several build environments (macOS, Windows, Linux) we only maintain the **Build using Docker**. Following are the instructions of the last know build on Linux which we verified are working. **Use at own risk.** **Not working on macOS!**
+#### 2. Build using Manual Docker Scripts
+If you prefer running Docker manually from the command line, you can use the built-in cross-platform helper scripts:
 
-1. Install build tools
+1. **Start the background Docker container**:
+   ```bash
+   npm run setup-docker
+   ```
+   *(This starts a persistent background container named `emscripten-jsartoolkitnft` and automatically resolves the host workspace path, working seamlessly on Windows, macOS, and Linux)*.
+2. **Compile the build files inside the container**:
+   ```bash
+   npm run build-docker
+   ```
+   *(Or run `npm run build-docker-no-libar` if you want to skip rebuilding `libar.o`)*.
+3. **Stop and clean up the container** (when you are done):
+   ```bash
+   docker stop emscripten-jsartoolkitnft
+   docker rm emscripten-jsartoolkitnft
+   ```
 
-  1. Install node.js (<https://nodejs.org/en/>)
-  2. Install python2 (<https://www.python.org/downloads/>)
-  3. Install emscripten (<https://emscripten.org/docs/getting_started/downloads.html#download-and-install>) We used emscripten/emsdk version **3.1.69**
+#### 3. Build Natively on Host (Windows, macOS, Linux)
+You can compile natively on your host machine if you have the proper tools configured.
 
-**JSARToolKitNFT** aim is to create a Javascript version of WebARKitLib\. First, you need the **WebARKitLib** repository on your machine:
+##### Prerequisites:
+* **Node.js** (v18+)
+* **Emscripten SDK** (v4.0.17+) available in your PATH (e.g. `source <path-to-emsdk>/emsdk_env.sh`).
+* **CMake** (v3.5+) and **Ninja** (recommended, especially on Windows: `choco install ninja` or `winget install MSBuild.Ninja`).
 
-2. Clone **WebARKitLib** project to get the latest source files. From within jsartoolkitNFT directory do `git submodule update --init`. If you already cloned **WebARKitLib** to a different directory you can:
+##### Building:
+1. Run `npm install` to install dependencies.
+2. Run the build command:
+   ```bash
+   npm run build
+   ```
+   *(Or run `npm run build-no-libar` if you don't need to rebuild `libar.o`)*.
+3. To rebuild the TypeScript/ES6 distributions, run:
+   ```bash
+   npm run build-ts
+   ```
 
-  - create a link in the `jsartoolkitNFT/emscripten/` directory that points to **WebARKitLib** (`jsartoolkitNFT/emscripten/WebARKitLib`)
-  - or, set the `WEBARKITLIB_ROOT` environment variable to point to your **WebARKitLib** clone
-  - or, change the `tools/makem.js` file to point to your **WebARKitLib** clone (line 20)
+During development, you can run `npm run watch`. It will watch the `./js/` directory and rebuild the library automatically whenever you change API or worker files.
 
-3. Building
+---
 
-  1. Make sure `EMSCRIPTEN` env variable is set (e.g. `EMSCRIPTEN=/usr/lib/emsdk_portable/emscripten/master/ node tools/makem.js`
-  2. Run `npm install`
-  3. Run `npm run build`
-
-During development, you can run `npm run watch`, it will rebuild the library everytime you change `./js/` directory. You can also run the script with the option `npm run build-no-libar` if you have already build libar.o and you don't want to rebuild.
-
-4. The built ASM.js files are in `/build`. There's a build with debug symbols in `artoolkitNFT.debug.js` and the optimized build with bundled JS API in `artoolkitNFT.min.js`.
-5. (optional) if you are using the **ES6** version you need also to build the distribution library in dist folder run : `npm run build-ts`
-
+### Build Artifacts
+All build outputs are saved to the `/build` and `/dist` directories:
+* `/build/artoolkitNFT.debug.js` (debug build with symbols)
+* `/build/artoolkitNFT.min.js` (optimized build)
+* `/build/artoolkitNFT_wasm.js` (WebAssembly build)
+* `/dist/ARToolkitNFT.js` (compiled UMD distribution)
